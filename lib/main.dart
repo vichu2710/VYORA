@@ -50,6 +50,12 @@ class _AuthPageState extends State<AuthPage> {
   bool loading = false;
 
   Future<void> login(bool createAccount) async {
+        if (!email.text.contains('@') || password.text.trim().length < 6) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Email and 6+ character password type pannunga')),
+      );
+      return;
+        }
     setState(() => loading = true);
     try {
       if (createAccount) {
