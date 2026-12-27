@@ -22,6 +22,10 @@ jobs:
       - name: Generate Android files
         run: flutter create --platforms=android --project-name=vyora .
 
+      - name: Add internet permission
+        run: |
+          sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <application|' android/app/src/main/AndroidManifest.xml
+
       - name: Install dependencies
         run: flutter pub get
 
